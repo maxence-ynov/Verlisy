@@ -1,0 +1,33 @@
+
+{
+  "machine": "PC-TEST",
+  "os": {
+    "nom": "Ubuntu",
+    "version": "24.04",
+    "fin_support": null
+  },
+  "logiciels": [
+    {
+      "nom": "openssl",
+      "installee": "3.0.11-1",
+      "disponible": "3.0.15-1",
+      "a_jour": false,
+      "securite": true
+    },
+    {
+      "nom": "curl",
+      "installee": "8.5.0",
+      "disponible": "8.5.0",
+      "a_jour": true,
+      "securite": null
+    },
+    {
+      "nom": "git",
+      "installee": "2.43.0",
+      "disponible": "2.43.0",
+      "a_jour": true,
+      "securite": false
+    }
+  ],
+  "non_verifiables": 2
+}
