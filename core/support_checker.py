@@ -77,3 +77,47 @@ def get_product_data(product):
     except requests.RequestException as error:
         print(f"[ERREUR API] {error}")
         raise
+
+
+def find_release(product_data, version):
+    """
+    Recherche une version précise dans les données de l'API.
+    """
+
+    releases = product_data.get("releases", [])
+
+    for release in releases:
+        if release.get("name") == version:
+            return release
+
+    return None
+
+
+def get_os_support(os_name, os_version):
+    """
+    Recherche la date de fin de support d'un OS.
+    """
+
+    # Association entre le nom de l'OS et le produit API
+    products = {
+        "ubuntu": "ubuntu"
+    }
+
+    product = products.get(os_name.lower())
+
+    if product is None:
+        print(f"[INFO] OS non pris en charge : {os_name}")
+        return None
+
+    # Récupération des données de l'API
+    product_data = get_product_data(product)
+
+    # Recherche de la version correspondante
+    release = find_release(product_data, os_version)
+
+    if release is None:
+        print(f"[INFO] Version introuvable : {os_name} {os_version}")
+        return None
+
+    # Récupération de la date de fin de support standard
+    return release.get("eolFrom")
