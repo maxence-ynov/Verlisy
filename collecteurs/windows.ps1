@@ -21,38 +21,64 @@ try {
 }
 
 $logiciels       = [System.Collections.Generic.List[object]]::new()
-$nonVerifiables  = [System.Collections.Generic.List[string]]::new()
 $geresParSysteme = 0
 
 foreach ($p in $paquets) {
-    if (-not $p.Source -or $p.InstalledVersion -eq 'Unknown' -or $p.InstalledVersion -match '^[<>]') {
+    $installee = if ($p.InstalledVersion) { [string]$p.InstalledVersion } else { 'inconnue' }
+    $horsWinget = -not $p.Source
+    $versionIncertaine = $p.InstalledVersion -eq 'Unknown' -or $p.InstalledVersion -match '^[<>]'
+
+    if ($horsWinget -or $versionIncertaine) {
         if ($p.Id -like 'MSIX\*') {
             $geresParSysteme++
-        } else {
-            $nonVerifiables.Add($p.Name)
+            continue
         }
+
+        if ($horsWinget) {
+            $source = 'Hors winget'
+            $raison = 'Absent du catalogue winget'
+        } else {
+            $source = 'winget'
+            $raison = 'Version exacte inconnue de winget'
+        }
+
+        $logiciels.Add([ordered]@{
+            nom        = $p.Name
+            installee  = $installee
+            disponible = $null
+            a_jour     = $null
+            securite   = $null
+            source     = $source
+            verifiable = $false
+            raison     = $raison
+        })
         continue
     }
 
     if ($p.IsUpdateAvailable -and $p.AvailableVersions.Count -gt 0) {
-        $disponible = $p.AvailableVersions[0]
+        $disponible = [string]$p.AvailableVersions[0]
     } else {
-        $disponible = $p.InstalledVersion
+        $disponible = $installee
     }
 
     $logiciels.Add([ordered]@{
         nom        = $p.Name
-        installee  = $p.InstalledVersion
+        installee  = $installee
         disponible = $disponible
         a_jour     = -not $p.IsUpdateAvailable
         securite   = $null
+        source     = 'winget'
+        verifiable = $true
+        raison     = $null
     })
 }
+
+$tries = @($logiciels | Sort-Object { $_.nom })
 
 [ordered]@{
     machine           = $env:COMPUTERNAME
     os                = $os
-    logiciels         = @($logiciels | Sort-Object { $_.nom })
+    logiciels         = $tries
     geres_par_systeme = $geresParSysteme
-    non_verifiables   = @($nonVerifiables | Sort-Object -Unique)
+    non_verifiables   = @($tries | Where-Object { -not $_.verifiable } | ForEach-Object { $_.nom })
 } | ConvertTo-Json -Depth 4
