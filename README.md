@@ -65,6 +65,6 @@ Sur Linux, utilisez le Python du système : le collecteur a besoin de `python3-a
 
 ## Équipe
 
-- Matheo : collecteur Windows
-- Karl-Emmanuel Aby : Programme principal
-- Maxence Marchand : collecteur Linux 
+- MatheoDarlo : collecteur Windows
+- KarlAby : Programme principal
+- maxence-ynov : collecteur Linux 
