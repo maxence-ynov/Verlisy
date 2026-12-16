@@ -1,4 +1,0 @@
-﻿Logiciel;Version installée;Version disponible;État;Priorité;Motif;Source;Vérifiable
-openssl;3.0.11-1;3.0.15-1;Mise à jour disponible;Critique;Mise à jour de sécurité disponible;APT;Oui
-git;2.43.0;2.43.0;À jour;Aucune;Aucune mise à jour en attente;APT;Oui
-application-personnelle;1.2.0;Inconnue;Non vérifiable;À surveiller;Logiciel non vérifiable;Installation manuelle;Non
