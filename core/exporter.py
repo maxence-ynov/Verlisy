@@ -1,5 +1,6 @@
-
 import csv
+from pathlib import Path
+
 
 from core.priority import get_software_priority
 
@@ -20,6 +21,7 @@ def export_csv(data, output_path="output/inventaire_verlisy.csv"):
         "Vérifiable"
     ]
 
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=fields, delimiter=";")
         writer.writeheader()
