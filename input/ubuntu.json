@@ -1,0 +1,43 @@
+
+{
+  "machine": "UBUNTU-TEST",
+  "os": {
+    "nom": "Ubuntu",
+    "version": "24.04",
+    "fin_support": null
+  },
+  "logiciels": [
+    {
+      "nom": "openssl",
+      "installee": "3.0.11-1",
+      "disponible": "3.0.15-1",
+      "a_jour": false,
+      "securite": true,
+      "source": "APT",
+      "verifiable": true,
+      "raison": null
+    },
+    {
+      "nom": "git",
+      "installee": "2.43.0",
+      "disponible": "2.43.0",
+      "a_jour": true,
+      "securite": null,
+      "source": "APT",
+      "verifiable": true,
+      "raison": null
+    },
+    {
+      "nom": "application-personnelle",
+      "installee": "1.2.0",
+      "disponible": null,
+      "a_jour": null,
+      "securite": null,
+      "source": "Installation manuelle",
+      "verifiable": false,
+      "raison": "Aucune source de mise à jour identifiée"
+    }
+  ],
+  "non_verifiables": 1
+}
+

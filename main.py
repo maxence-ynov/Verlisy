@@ -1,7 +1,8 @@
 
 from core.normalizer import load_report, validate_report
 from core.support_checker import get_os_support
-
+from core.report import display_inventory
+from core.exporter import export_csv
 
 def main():
     try:
@@ -34,8 +35,10 @@ def main():
         print(f"Machine : {data['machine']}")
         print(f"Système : {data['os']['nom']}")
         print(f"Version : {data['os']['version']}")
-        print(f"Fin de support : {data['os']['fin_support']}")
-        print(f"Logiciels : {len(data['logiciels'])}")
+        print(f"Fin de support : {data['os'].get('fin_support') or 'Inconnue'}")
+        print(f"Logiciels : {len(data['logiciels'])}") 
+        display_inventory(data)
+        export_csv(data)
         print(f"Non vérifiables : {data['non_verifiables']}")
 
     except (FileNotFoundError, ValueError) as error:
