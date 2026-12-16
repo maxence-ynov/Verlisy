@@ -1,13 +1,21 @@
 
 import csv
 
+from pathlib import Path
 from core.priority import get_software_priority
 
 
 def export_csv(data, output_path="output/inventaire_verlisy.csv"):
     """
     Exporte l'inventaire logiciel au format CSV.
+    Crée automatiquement le dossier de destination
+    s'il n'existe pas.
     """
+
+    output_file = Path(output_path)
+
+    # Création automatique du dossier parent
+    output_file.parent.mkdir(parents=True, exist_ok=True)
 
     fields = [
         "Logiciel",
@@ -20,19 +28,33 @@ def export_csv(data, output_path="output/inventaire_verlisy.csv"):
         "Vérifiable"
     ]
 
-    with open(output_path, "w", newline="", encoding="utf-8-sig") as file:
-        writer = csv.DictWriter(file, fieldnames=fields, delimiter=";")
+    with output_file.open(
+        "w",
+        newline="",
+        encoding="utf-8-sig"
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fields,
+            delimiter=";"
+        )
+
         writer.writeheader()
 
         for software in data["logiciels"]:
+
             priority = get_software_priority(software)
 
             if not software["verifiable"]:
                 status = "Non vérifiable"
+
             elif software["a_jour"] is True:
                 status = "À jour"
+
             elif software["a_jour"] is False:
                 status = "Mise à jour disponible"
+
             else:
                 status = "Inconnu"
 
@@ -47,4 +69,4 @@ def export_csv(data, output_path="output/inventaire_verlisy.csv"):
                 "Vérifiable": "Oui" if software["verifiable"] else "Non"
             })
 
-    print(f"[OK] Export CSV créé : {output_path}")
+    print(f"[OK] Export CSV créé : {output_file}")

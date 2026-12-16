@@ -3,6 +3,10 @@ from core.priority import get_software_priority
 
 
 def calculate_statistics(data):
+    """
+    Calcule les statistiques globales de l'inventaire Verlisy.
+    """
+
     logiciels = data["logiciels"]
 
     statistiques = {
@@ -12,14 +16,32 @@ def calculate_statistics(data):
         "mises_a_jour_securite": 0,
         "non_verifiables": len(data["non_verifiables"]),
         "critiques": 0,
+        "hautes": 0,
+        "a_qualifier": 0,
+        "a_surveiller": 0,
         "geres_par_systeme": data.get("geres_par_systeme", 0)
     }
 
     for software in logiciels:
-        priority = get_software_priority(software)
 
-        # Les logiciels non vérifiables ne sont pas comptés
-        # comme à jour ou en attente de mise à jour.
+        priority = get_software_priority(software)
+        niveau = priority["niveau"]
+
+        # Comptage des priorités
+        if niveau == "Critique":
+            statistiques["critiques"] += 1
+
+        elif niveau == "Haute":
+            statistiques["hautes"] += 1
+
+        elif niveau == "À qualifier":
+            statistiques["a_qualifier"] += 1
+
+        elif niveau == "À surveiller":
+            statistiques["a_surveiller"] += 1
+
+        # Les logiciels non vérifiables ne sont pas
+        # comptabilisés dans les états de mise à jour.
         if not software["verifiable"]:
             continue
 
@@ -32,7 +54,5 @@ def calculate_statistics(data):
             if software["securite"] is True:
                 statistiques["mises_a_jour_securite"] += 1
 
-        if priority["niveau"] == "Critique":
-            statistiques["critiques"] += 1
-
     return statistiques
+
