@@ -1,6 +1,26 @@
-
-from core.priority import get_software_priority
+from core.priority import get_software_priority, sort_by_priority
 from core.statistics import calculate_statistics
+
+
+def format_security_count(statistics):
+    """
+    Évite d'afficher 0 quand la nature des mises à jour
+    n'est pas connue (cas de winget).
+    """
+
+    identified = statistics["mises_a_jour_securite"]
+    unknown = statistics["securite_inconnue"]
+
+    if unknown == 0:
+        return str(identified)
+
+    if identified == 0:
+        return f"Indéterminé (nature inconnue pour {unknown} mise(s) à jour)"
+
+    return (
+        f"{identified} identifiée(s), "
+        f"nature inconnue pour {unknown} autre(s)"
+    )
 
 
 def display_inventory(data):
@@ -29,7 +49,7 @@ def display_inventory(data):
     )
     print(
         f"Mises à jour de sécurité : "
-        f"{statistics['mises_a_jour_securite']}"
+        f"{format_security_count(statistics)}"
     )
 
     print("\n--- Répartition des priorités ---")
@@ -67,7 +87,7 @@ def display_inventory(data):
 
     else:
 
-        for software in logiciels_a_examiner:
+        for software in sort_by_priority(logiciels_a_examiner):
 
             priority = get_software_priority(software)
 

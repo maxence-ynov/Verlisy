@@ -1,4 +1,3 @@
-
 from core.priority import get_software_priority
 
 
@@ -14,6 +13,7 @@ def calculate_statistics(data):
         "a_jour": 0,
         "mises_a_jour_disponibles": 0,
         "mises_a_jour_securite": 0,
+        "securite_inconnue": 0,
         "non_verifiables": len(data["non_verifiables"]),
         "critiques": 0,
         "hautes": 0,
@@ -54,5 +54,7 @@ def calculate_statistics(data):
             if software["securite"] is True:
                 statistiques["mises_a_jour_securite"] += 1
 
-    return statistiques
+            elif software["securite"] is None:
+                statistiques["securite_inconnue"] += 1
 
+    return statistiques

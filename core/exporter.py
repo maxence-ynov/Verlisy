@@ -1,11 +1,19 @@
-
 import csv
 
 from pathlib import Path
-from core.priority import get_software_priority
+from core.priority import get_software_priority, sort_by_priority
 
 
-def export_csv(data, output_path="output/inventaire_verlisy.csv"):
+# Chemin calculé depuis la racine du projet, pour que le CSV
+# soit créé au même endroit quel que soit le dossier de lancement.
+DEFAULT_OUTPUT = (
+    Path(__file__).resolve().parent.parent
+    / "output"
+    / "inventaire_verlisy.csv"
+)
+
+
+def export_csv(data, output_path=DEFAULT_OUTPUT):
     """
     Exporte l'inventaire logiciel au format CSV.
     Crée automatiquement le dossier de destination
@@ -42,7 +50,7 @@ def export_csv(data, output_path="output/inventaire_verlisy.csv"):
 
         writer.writeheader()
 
-        for software in data["logiciels"]:
+        for software in sort_by_priority(data["logiciels"]):
 
             priority = get_software_priority(software)
 

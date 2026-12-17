@@ -1,6 +1,6 @@
-
 import json
 import re
+import unicodedata
 import requests
 
 from pathlib import Path
@@ -201,23 +201,40 @@ def find_release(product_data, version):
 # IDENTIFICATION DES CYCLES WINDOWS
 # ============================================================
 
+def remove_accents(text):
+    """
+    Exemple : "éducation" devient "education".
+    """
+
+    decomposed = unicodedata.normalize("NFKD", text)
+
+    return "".join(
+        char for char in decomposed
+        if not unicodedata.combining(char)
+    )
+
+
 def get_windows_cycle(os_name, os_version):
     """
     Convertit le nom et la version de Windows en identifiant
     de cycle utilisé par endoflife.date.
     """
 
-    name = os_name.lower()
+    # Windows fournit le nom de l'édition dans la langue
+    # du système (français ou anglais ici).
+    name = remove_accents(os_name.lower())
     version = os_version.strip().lower()
 
     # Windows 11
     if "windows 11" in name:
 
-        if "enterprise" in name or "education" in name:
-            edition = "e"
-
-        elif "home" in name or "pro" in name:
+        # "Pro" est testé en premier : "Pro Education" suit
+        # le calendrier des éditions Home et Pro.
+        if re.search(r"\b(pro|professionnel|home|famille)\b", name):
             edition = "w"
+
+        elif re.search(r"\b(enterprise|entreprise|education)\b", name):
+            edition = "e"
 
         else:
             print(

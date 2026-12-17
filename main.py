@@ -1,7 +1,7 @@
-
 import platform
 import subprocess
 import json
+import sys
 
 from pathlib import Path
 
@@ -222,6 +222,8 @@ def main():
 
         print("\n[OK] Analyse Verlisy terminée.")
 
+        return 0
+
     # ========================================================
     # 4. GESTION DES ERREURS
     # ========================================================
@@ -232,6 +234,8 @@ def main():
             "[ERREUR] Le collecteur a dépassé "
             "le délai maximal de 120 secondes."
         )
+
+        return 1
 
     except subprocess.CalledProcessError as error:
 
@@ -249,13 +253,19 @@ def main():
 
             print(details)
 
+        return 1
+
     except (FileNotFoundError, ValueError, OSError) as error:
 
         print(f"[ERREUR] {error}")
 
+        return 1
+
     except Exception as error:
 
         print(f"[ERREUR INATTENDUE] {error}")
+
+        return 1
 
 
 # ============================================================
@@ -263,5 +273,4 @@ def main():
 # ============================================================
 
 if __name__ == "__main__":
-    main()
-
+    sys.exit(main())

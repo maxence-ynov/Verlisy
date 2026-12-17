@@ -1,4 +1,3 @@
-
 SENSITIVE_SOFTWARE = [
     "google chrome",
     "chrome",
@@ -15,6 +14,17 @@ SENSITIVE_SOFTWARE = [
     "anyconnect",
     "git",
 ]
+
+
+# Ordre d'affichage : du plus urgent au moins urgent.
+PRIORITY_ORDER = {
+    "Critique": 0,
+    "Haute": 1,
+    "Moyenne": 2,
+    "À qualifier": 3,
+    "À surveiller": 4,
+    "Aucune": 5,
+}
 
 
 def is_sensitive_software(software_name):
@@ -81,3 +91,18 @@ def get_software_priority(software):
         "niveau": "Moyenne",
         "raison": "Mise à jour disponible"
     }
+
+
+def sort_by_priority(logiciels):
+    """
+    Retourne une copie de la liste, triée par priorité
+    puis par nom. La liste d'origine n'est pas modifiée.
+    """
+
+    return sorted(
+        logiciels,
+        key=lambda software: (
+            PRIORITY_ORDER[get_software_priority(software)["niveau"]],
+            software["nom"].casefold()
+        )
+    )
